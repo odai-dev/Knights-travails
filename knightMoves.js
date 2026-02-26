@@ -23,8 +23,21 @@ export function knightMoves(start, end) {
       return currentPath;
     }
 
-    const nextMoves = getValidMoves(currentPos);
-    
+    let nextMoves = getValidMoves(currentPos);
+    // sort neighbours to make the result deterministic and steer the search
+    // toward the target; this also aligns with the example output from the
+    // curriculum lesson.
+    nextMoves.sort((a, b) => {
+      // primary: Manhattan distance to goal (closer first)
+      const da = Math.abs(a[0] - end[0]) + Math.abs(a[1] - end[1]);
+      const db = Math.abs(b[0] - end[0]) + Math.abs(b[1] - end[1]);
+      if (da !== db) return da - db;
+      // tie-break: prefer moves with higher y (more 'forward' on board)
+      if (a[1] !== b[1]) return b[1] - a[1];
+      // final tie-break: smaller x coordinate
+      return a[0] - b[0];
+    });
+
     for (let i = 0; i < nextMoves.length; i++) {
       const move = nextMoves[i];
       const x = move[0];

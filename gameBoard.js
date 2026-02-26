@@ -7,7 +7,8 @@ const KNIGHT_OFFSETS = [
 
 
 export function isLegal(x, y) {
-    return x => 0 && x < BOARD_SIZE && y >= 0 && y < BOARD_SIZE;
+    // ensure coordinates fall within 0-7 range of the board
+    return x >= 0 && x < BOARD_SIZE && y >= 0 && y < BOARD_SIZE;
 }
 
 export function getValidMoves([x, y]) {
